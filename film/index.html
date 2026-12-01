@@ -13,13 +13,13 @@
      sans. Single visual world — dark only, by choice. */
   :root{
     color-scheme: dark;
-    --ink:#0E0E13;
-    --surface:#17171E;
-    --line:#282832;
-    --paper:#EFEDF2;
-    --dim:#8D8A9B;
-    --ember:#FF4D3D;
-    --ash:#5F7E96;
+    --ink:#121214;
+    --surface:#1B1B1F;
+    --line:#2B2B31;
+    --paper:#EFEDE8;
+    --dim:#8C8A84;
+    --ember:#E0A92D;
+    --ash:#8FA395;
 
     --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
     --body:"Figtree","Helvetica Neue",system-ui,sans-serif;
@@ -35,7 +35,7 @@
   a{color:inherit}
   h1,h2,h3{font-family:var(--display);font-weight:800;text-wrap:balance;letter-spacing:-.03em}
 
-  .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-weight:600}
+  .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ash);font-weight:600}
 
   /* hero */
   header{padding:64px 0 0}
@@ -44,14 +44,13 @@
   .herogrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:44px;align-items:center}
   h1{font-size:clamp(38px,7vw,82px);line-height:1.0;max-width:13ch}
   h1 em{font-style:normal;color:var(--ember)}
-  .lede{margin-top:26px;max-width:56ch;color:#C4C1D0;font-size:clamp(15px,1.6vw,18px)}
+  .credo{font-family:var(--display);font-weight:800;color:var(--ember);
+    font-size:clamp(15px,1.9vw,20px);letter-spacing:-.02em;margin-bottom:12px}
+  .lede{margin-top:26px;max-width:56ch;color:#C6C3BA;font-size:clamp(15px,1.6vw,18px)}
 
-  .shot{position:relative;border-radius:18px;overflow:hidden;line-height:0;
-    filter:grayscale(.72) contrast(1.04) brightness(.9)}
+  .shot{position:relative;border-radius:18px;overflow:hidden;line-height:0}
   .shot img{width:100%;height:auto;display:block}
-  .shot:after{content:"";position:absolute;inset:0;
-    background:linear-gradient(170deg,rgba(255,77,61,.22),rgba(14,14,19,.55));
-    mix-blend-mode:multiply}
+
   @media(max-width:880px){
     .herogrid{grid-template-columns:1fr;gap:28px}
     .shot{max-width:300px}
@@ -98,16 +97,16 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
     text-decoration:none;color:var(--paper);background:var(--surface)}
   .poster .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
-    filter:grayscale(.28) contrast(1.02) brightness(.8)}
+    filter:contrast(1.02) brightness(.82)}
   .poster .scrim{position:absolute;inset:0;z-index:1;
-    background:linear-gradient(to top,rgba(14,14,19,.78),rgba(14,14,19,.14))}
+    background:linear-gradient(to top,rgba(18,18,20,.78),rgba(18,18,20,.14))}
   .poster .pico,.poster .plab{position:relative;z-index:2}
   .poster .pico{width:56px;height:54px;border-radius:50%;border:1px solid rgba(237,232,226,.55);
     display:flex;align-items:center;justify-content:center;font-size:16px;padding-left:3px;
     transition:border-color .2s ease,transform .2s ease}
   .poster:hover .pico{border-color:var(--ember);transform:scale(1.07)}
   .poster .plab{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-  .openbtn{position:absolute;top:10px;right:10px;z-index:3;background:rgba(14,14,19,.82);
+  .openbtn{position:absolute;top:10px;right:10px;z-index:3;background:rgba(18,18,20,.82);
     color:var(--paper);font-size:11px;padding:5px 9px;border-radius:10px;text-decoration:none;
     border:1px solid var(--line)}
   .openbtn:hover{border-color:var(--ember);color:var(--ember)}
@@ -123,13 +122,13 @@
   /* toolkit + worked-with */
   .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
   .kit h3{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.02em;
-    color:var(--dim);text-transform:uppercase;margin-bottom:12px}
+    color:var(--ash);text-transform:uppercase;margin-bottom:12px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chipx{border:1px solid var(--line);border-radius:999px;padding:7px 13px;
     font-size:13px;font-weight:500;color:var(--paper);background:var(--surface)}
   .names{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline}
   .names span{font-family:var(--display);font-weight:800;font-size:clamp(17px,2.2vw,24px);
-    letter-spacing:-.02em;color:#D8D5E0}
+    letter-spacing:-.02em;color:#DAD6CC}
 
   /* credits */
   .rows{border-top:1px solid var(--line)}
@@ -144,9 +143,9 @@
   .cta{border:1px solid var(--line);padding:40px 34px;display:flex;
     justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
   .cta h3{font-size:clamp(24px,3.4vw,36px);max-width:21ch;line-height:1.05}
-  .cta a{background:var(--ember);color:#fff;text-decoration:none;font-weight:600;
+  .cta a{background:var(--ember);color:#121214;text-decoration:none;font-weight:600;
     font-size:15px;padding:14px 24px;border-radius:10px;white-space:nowrap}
-  .fine{margin-top:24px;color:#5C5A69;font-size:12.5px}
+  .fine{margin-top:24px;color:#605E57;font-size:12.5px}
 
   a:focus-visible,.poster:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
   @media (prefers-reduced-motion: reduce){*{transition:none!important}}
@@ -163,6 +162,7 @@
 
     <div class="herogrid">
       <div>
+        <p class="credo">One step beats a hundred hours of planning.</p>
         <h1>Zero to <em>115,000</em> in nine months.</h1>
         <p class="lede">
           I build channels and run them. I shoot, cut, write and host the work myself.
