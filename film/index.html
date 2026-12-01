@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orly Israel, Channel Growth</title>
+<meta name="description" content="Short-form producer and channel operator. Built a channel to 115K in nine months. Los Angeles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  /* Near-black theatre palette, ember accent, title-card serif over a working
+     sans. Single visual world — dark only, by choice. */
+  :root{
+    color-scheme: dark;
+    --ink:#0B0A0C;
+    --surface:#141317;
+    --line:#26242B;
+    --paper:#EDE8E2;
+    --dim:#8E867E;
+    --ember:#C8402F;
+    --ash:#5F7E96;
+
+    --display:"Instrument Serif","Times New Roman",serif;
+    --body:"Figtree","Helvetica Neue",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--ink);color:var(--paper);
+    font-family:var(--body);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;letter-spacing:-.01em}
+
+  .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-weight:600}
+
+  /* hero */
+  header{padding:64px 0 0}
+  .who{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:52px}
+  .who b{font-family:var(--display);font-weight:400;font-size:22px}
+  .herogrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:44px;align-items:center}
+  h1{font-size:clamp(44px,8vw,96px);line-height:.94;max-width:12ch}
+  h1 em{font-style:italic;color:var(--ember)}
+  .lede{margin-top:26px;max-width:56ch;color:#C2BAB2;font-size:clamp(15px,1.6vw,18px)}
+
+  .shot{position:relative;border-radius:4px;overflow:hidden;line-height:0;
+    filter:grayscale(1) contrast(1.08) brightness(.82)}
+  .shot img{width:100%;height:auto;display:block}
+  .shot:after{content:"";position:absolute;inset:0;
+    background:linear-gradient(170deg,rgba(200,64,47,.34),rgba(11,10,12,.55));
+    mix-blend-mode:multiply}
+  @media(max-width:880px){
+    .herogrid{grid-template-columns:1fr;gap:28px}
+    .shot{max-width:300px}
+  }
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    border-top:1px solid var(--line);margin-top:58px}
+  .stat{padding:22px 20px 22px 0}
+  .stat .n{font-family:var(--display);font-size:clamp(32px,4vw,46px);line-height:1;
+    font-variant-numeric:tabular-nums}
+  .stat .n b{color:var(--ember);font-weight:400}
+  .stat .k{margin-top:8px;font-size:12.5px;color:var(--dim);line-height:1.4}
+
+  /* sections */
+  section{padding:76px 0 0}
+  .shead{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
+  .shead h2{font-size:clamp(26px,3.6vw,38px);margin-top:10px}
+  .shead .note{color:var(--dim);font-size:14px;margin-top:8px;max-width:62ch}
+
+  /* work */
+  .rail{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x proximity;padding:4px 20px 16px 0;margin-right:-20px;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .rail::-webkit-scrollbar{height:8px}
+  .rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px}
+  .piece{display:flex;flex-direction:column;gap:10px}
+  .rail .piece{flex:0 0 236px;scroll-snap-align:start}
+  .frame{position:relative;border-radius:3px;overflow:hidden;aspect-ratio:9/16;background:var(--surface)}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+  .rail.ig .frame{aspect-ratio:auto;height:420px}
+  @media(max-width:520px){.rail .piece{flex:0 0 78%}}
+
+  .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+  .wideframe{position:relative;border-radius:3px;overflow:hidden;aspect-ratio:16/9;background:var(--surface)}
+  .wideframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+
+  .cap{font-size:13px;color:var(--dim);line-height:1.45}
+  .cap b{display:block;color:var(--paper);font-weight:600;font-size:14px;font-family:var(--body)}
+  .cap a{color:var(--ember);text-decoration:none;font-weight:600}
+  .cap a:hover{text-decoration:underline}
+
+  .poster{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    text-decoration:none;color:var(--paper);background:var(--surface)}
+  .poster .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+    filter:grayscale(.55) contrast(1.05) brightness(.72)}
+  .poster .scrim{position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to top,rgba(11,10,12,.78),rgba(11,10,12,.14))}
+  .poster .pico,.poster .plab{position:relative;z-index:2}
+  .poster .pico{width:54px;height:54px;border-radius:50%;border:1px solid rgba(237,232,226,.55);
+    display:flex;align-items:center;justify-content:center;font-size:16px;padding-left:3px;
+    transition:border-color .2s ease,transform .2s ease}
+  .poster:hover .pico{border-color:var(--ember);transform:scale(1.07)}
+  .poster .plab{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  .openbtn{position:absolute;top:10px;right:10px;z-index:3;background:rgba(11,10,12,.82);
+    color:var(--paper);font-size:11px;padding:5px 9px;border-radius:3px;text-decoration:none;
+    border:1px solid var(--line)}
+  .openbtn:hover{border-color:var(--ember);color:var(--ember)}
+
+  /* ops block */
+  .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line)}
+  .op{background:var(--ink);padding:24px 22px}
+  .op b{display:block;font-family:var(--display);font-size:20px;font-weight:400;margin-bottom:9px}
+  .op p{color:var(--dim);font-size:14px}
+  .op .hit{color:var(--ember)}
+
+  /* credits */
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:1fr 1.7fr;gap:20px;align-items:baseline;
+    padding:17px 0;border-bottom:1px solid var(--line)}
+  .row b{font-weight:600;font-size:15px}
+  .row span{color:var(--dim);font-size:14px}
+  @media(max-width:640px){.row{grid-template-columns:1fr;gap:5px}}
+
+  /* cta */
+  footer{padding:86px 0 76px}
+  .cta{border:1px solid var(--line);padding:40px 34px;display:flex;
+    justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+  .cta h3{font-size:clamp(26px,3.8vw,40px);max-width:20ch;line-height:1.04}
+  .cta a{background:var(--ember);color:#fff;text-decoration:none;font-weight:600;
+    font-size:15px;padding:14px 24px;border-radius:3px;white-space:nowrap}
+  .fine{margin-top:24px;color:#5B554F;font-size:12.5px}
+
+  a:focus-visible,.poster:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="who">
+      <b>Orly Israel</b>
+      <span class="eyebrow">Short-form producer &middot; Los Angeles</span>
+    </div>
+
+    <div class="herogrid">
+      <div>
+        <h1>Zero to <em>115,000</em> in nine months.</h1>
+        <p class="lede">
+          I build channels and then keep them fed. I shoot, cut, write and host the work myself,
+          and I run the weekly rhythm that makes the numbers move. Ten years in production —
+          genre microdrama, long-form YouTube, series development.
+        </p>
+      </div>
+      <figure class="shot">
+        <img src="../orly.jpg" alt="Orly Israel" width="860" height="1074" fetchpriority="high">
+      </figure>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">115<b>K</b></div><div class="k">Instagram, built from nothing</div></div>
+      <div class="stat"><div class="n">9<b> mo</b></div><div class="k">To get there</div></div>
+      <div class="stat"><div class="n">5<b>&times;</b>/wk</div><div class="k">Cadence held, not attempted</div></div>
+      <div class="stat"><div class="n">10<b>M+</b></div><div class="k">Views across my channels</div></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="shead">
+      <span class="eyebrow">Narrative &amp; genre</span>
+      <h2>Story work</h2>
+      <p class="note">A 70-minute vertical microdrama for Roseberry Productions &mdash; structure, beats and
+        episode breaks for a format built to hold attention in short serialized drops.</p>
+    </div>
+    <div class="pair">
+      <div class="piece">
+        <div class="wideframe">
+          <iframe src="https://www.youtube.com/embed/l_N7AssXmYc" title="Sticks" loading="lazy"></iframe>
+        </div>
+        <div class="cap"><b>Sticks &mdash; associate producer</b>We Tricked Hollywood Into Buying Our $1 Movie &middot; 1M+ views on a 1.17M-subscriber channel &middot; <a href="https://www.youtube.com/watch?v=l_N7AssXmYc" target="_blank" rel="noopener">Watch</a></div>
+      </div>
+      <div class="piece">
+        <div class="wideframe">
+          <iframe src="https://www.youtube.com/embed/PRZTNzG_FYM" title="Stuffed teaser" loading="lazy"></iframe>
+        </div>
+        <div class="cap"><b>Stuffed &mdash; co-executive producer</b>Original animated series in development with Boat Rocker Media and The Operating Room &middot; <a href="https://www.youtube.com/watch?v=PRZTNzG_FYM" target="_blank" rel="noopener">Watch</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <span class="eyebrow">Weekly output</span>
+      <h2>The rhythm</h2>
+      <p class="note">Short-form shot, cut, written and published solo, against a schedule. Scroll &rarr;</p>
+    </div>
+    <div class="rail">
+      <div class="piece">
+        <div class="frame"><iframe src="https://www.youtube.com/embed/gh6v7wFbSy4" title="Short" loading="lazy"></iframe></div>
+        <div class="cap"><b>Product short</b><a href="https://www.youtube.com/shorts/gh6v7wFbSy4" target="_blank" rel="noopener">Watch</a></div>
+      </div>
+      <div class="piece">
+        <div class="frame"><iframe src="https://www.youtube.com/embed/_QDM3MLnYI0" title="Short" loading="lazy"></iframe></div>
+        <div class="cap"><b>Product short</b><a href="https://www.youtube.com/shorts/_QDM3MLnYI0" target="_blank" rel="noopener">Watch</a></div>
+      </div>
+      <div class="piece">
+        <div class="frame"><iframe src="https://www.youtube.com/embed/TO0FaNBPhnk" title="Short" loading="lazy"></iframe></div>
+        <div class="cap"><b>Product short</b><a href="https://www.youtube.com/shorts/TO0FaNBPhnk" target="_blank" rel="noopener">Watch</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <span class="eyebrow">On camera</span>
+      <h2>Hosted</h2>
+      <p class="note">I write it, host it, shoot it and cut it. Scroll &rarr;</p>
+    </div>
+    <div class="rail ig">
+      <div class="piece">
+        <div class="frame"><iframe src="https://www.instagram.com/reel/DXSgzDsEZTX/embed/" title="Chef on the House" loading="lazy" scrolling="no"></iframe></div>
+        <div class="cap"><b>Chef on the House</b>Series with Hell&#39;s Kitchen alum Vlad Briantsev &middot; <a href="https://www.instagram.com/reel/DXSgzDsEZTX/" target="_blank" rel="noopener">Watch</a></div>
+      </div>
+      <div class="piece">
+        <div class="frame"><iframe src="https://www.instagram.com/reel/CpB8vPfgDCT/embed/" title="Orly Has A Question" loading="lazy" scrolling="no"></iframe></div>
+        <div class="cap"><b>Orly Has A Question</b>Own channel &middot; <a href="https://www.instagram.com/reel/CpB8vPfgDCT/" target="_blank" rel="noopener">Watch</a></div>
+      </div>
+      <div class="piece">
+        <div class="frame"><iframe src="https://www.instagram.com/reel/C0QIXd8JKTi/embed/" title="Orly Has A Question" loading="lazy" scrolling="no"></iframe></div>
+        <div class="cap"><b>Orly Has A Question</b>Own channel &middot; <a href="https://www.instagram.com/reel/C0QIXd8JKTi/" target="_blank" rel="noopener">Watch</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <span class="eyebrow">Beyond the edit</span>
+      <h2>Growth operations</h2>
+    </div>
+    <div class="ops">
+      <div class="op">
+        <b>Channel building</b>
+        <p>Took an account from zero to <span class="hit">115K</span> in nine months on a held weekly cadence. Format design, hook construction, publishing schedule.</p>
+      </div>
+      <div class="op">
+        <b>Automation</b>
+        <p>ManyChat DM flows and Meta Pixel setup &mdash; keyword triggers, auto-replies, conversion events wired to the site.</p>
+      </div>
+      <div class="op">
+        <b>Email</b>
+        <p>Built and ran lists that drove <span class="hit">$4,000+</span> in revenue. Sequences, segmentation, the follow-through after the click.</p>
+      </div>
+      <div class="op">
+        <b>Production</b>
+        <p>One-person mobile setups, batch shoot days, lighting for tabletop and interview, directing non-professional talent. On camera when it helps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <span class="eyebrow">Selected</span>
+      <h2>Credits</h2>
+    </div>
+    <div class="rows">
+      <div class="row"><b>Roseberry Productions (Epis)</b><span>Story producer. 70-minute vertical microdrama</span></div>
+      <div class="row"><b>Sticks</b><span>Associate producer. Set-ups, scheduling, locations; appeared on camera</span></div>
+      <div class="row"><b>Stuffed</b><span>Co-executive producer. Animated series in development with Boat Rocker Media</span></div>
+      <div class="row"><b>The Operating Room</b><span>Creative Executive. Sold projects to DreamWorks, The Jim Henson Company, MGA Entertainment and Epic Story Media; co-produced with Fox, Pixar and Bento Box</span></div>
+      <div class="row"><b>Orly Has A Question</b><span>Own channel. 115K on Instagram and 100K on Facebook in under nine months</span></div>
+      <div class="row"><b>Chef on the House</b><span>Producer. Original series with Hell&#39;s Kitchen alum Vlad Briantsev. Current</span></div>
+      <div class="row"><b>Vango Toys</b><span>Content producer. 15&ndash;20 short-form pieces a month against launch dates</span></div>
+      <div class="row"><b>Team Playback</b><span>Creative producer. Short-form video projects</span></div>
+      <div class="row"><b>Better Listener LLC</b><span>Founder. Production company behind the client and channel work</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="cta">
+      <h3>Send a brief. I&rsquo;ll come back with three pieces.</h3>
+      <a href="mailto:orlyniz@gmail.com">Get in touch</a>
+    </div>
+    <p class="fine">Los Angeles &middot; Better Listener LLC &middot; <a href="https://www.instagram.com/orlyhasaquestion/" target="_blank" rel="noopener" style="color:inherit">@orlyhasaquestion</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  function mkOpen(href){
+    var a=document.createElement('a');
+    a.className='openbtn';a.setAttribute('href',href);
+    a.setAttribute('target','_blank');a.setAttribute('rel','noopener');
+    a.textContent='open ↗';return a;
+  }
+
+  var framesAllowed=null;
+  (function probe(){
+    var t=document.createElement('iframe'),done=false;
+    t.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;opacity:0;border:0;pointer-events:none';
+    function settle(v){if(done)return;done=true;framesAllowed=v;try{t.remove();}catch(e){}}
+    t.addEventListener('load',function(){settle(true);});
+    t.addEventListener('error',function(){settle(false);});
+    t.setAttribute('src','https://www.youtube.com/embed/gh6v7wFbSy4');
+    document.body.appendChild(t);
+    setTimeout(function(){settle(false);},2500);
+  })();
+
+  Array.prototype.forEach.call(document.querySelectorAll('.frame, .wideframe'),function(box){
+    var f=box.querySelector('iframe');
+    if(!f)return;
+    var src=f.getAttribute('src');
+    var title=f.getAttribute('title')||'Watch';
+    var piece=box.parentElement;
+    var link=piece?piece.querySelector('.cap a'):null;
+    var href=link?link.getAttribute('href'):src;
+
+    if(src.indexOf('instagram.com')>-1){box.appendChild(mkOpen(href));return;}
+
+    var yt=src.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{6,})/);
+    f.remove();
+
+    var pos=document.createElement('a');
+    pos.className='poster';
+    pos.setAttribute('href',href);
+    pos.setAttribute('target','_blank');
+    pos.setAttribute('rel','noopener');
+    pos.setAttribute('aria-label','Play '+title);
+
+    if(yt){
+      var id=yt[1];
+      var im=document.createElement('img');
+      im.className='thumb';im.alt='';im.setAttribute('loading','lazy');
+      im.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
+      im.onerror=function(){this.onerror=null;this.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';};
+      pos.appendChild(im);
+      var sc=document.createElement('span');sc.className='scrim';pos.appendChild(sc);
+    }
+    var pi=document.createElement('span');pi.className='pico';pi.innerHTML='&#9654;';pos.appendChild(pi);
+    var pl=document.createElement('span');pl.className='plab';pl.textContent='Play';pos.appendChild(pl);
+
+    pos.addEventListener('click',function(ev){
+      if(framesAllowed!==true)return;
+      ev.preventDefault();
+      var i=document.createElement('iframe');
+      i.setAttribute('src',src+'?autoplay=1');
+      i.setAttribute('title',title);
+      i.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      i.setAttribute('allowfullscreen','');
+      i.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      box.innerHTML='';box.appendChild(i);box.appendChild(mkOpen(href));
+    });
+
+    box.appendChild(pos);
+    box.appendChild(mkOpen(href));
+  });
+})();
+</script>
+</body>
+</html>
