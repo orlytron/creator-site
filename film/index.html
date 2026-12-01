@@ -7,21 +7,21 @@
 <meta name="description" content="Short-form producer and channel operator. Built a channel to 115K in nine months. Los Angeles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
   /* Near-black theatre palette, ember accent, title-card serif over a working
      sans. Single visual world — dark only, by choice. */
   :root{
     color-scheme: dark;
-    --ink:#0B0A0C;
-    --surface:#141317;
-    --line:#26242B;
-    --paper:#EDE8E2;
-    --dim:#8E867E;
-    --ember:#C8402F;
+    --ink:#0E0E13;
+    --surface:#17171E;
+    --line:#282832;
+    --paper:#EFEDF2;
+    --dim:#8D8A9B;
+    --ember:#FF4D3D;
     --ash:#5F7E96;
 
-    --display:"Instrument Serif","Times New Roman",serif;
+    --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
     --body:"Figtree","Helvetica Neue",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -33,24 +33,24 @@
   }
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
   a{color:inherit}
-  h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;letter-spacing:-.01em}
+  h1,h2,h3{font-family:var(--display);font-weight:800;text-wrap:balance;letter-spacing:-.03em}
 
   .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-weight:600}
 
   /* hero */
   header{padding:64px 0 0}
   .who{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:52px}
-  .who b{font-family:var(--display);font-weight:400;font-size:22px}
+  .who b{font-family:var(--display);font-weight:800;font-size:19px}
   .herogrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:44px;align-items:center}
-  h1{font-size:clamp(44px,8vw,96px);line-height:.94;max-width:12ch}
-  h1 em{font-style:italic;color:var(--ember)}
-  .lede{margin-top:26px;max-width:56ch;color:#C2BAB2;font-size:clamp(15px,1.6vw,18px)}
+  h1{font-size:clamp(38px,7vw,82px);line-height:1.0;max-width:13ch}
+  h1 em{font-style:normal;color:var(--ember)}
+  .lede{margin-top:26px;max-width:56ch;color:#C4C1D0;font-size:clamp(15px,1.6vw,18px)}
 
-  .shot{position:relative;border-radius:4px;overflow:hidden;line-height:0;
-    filter:grayscale(1) contrast(1.08) brightness(.82)}
+  .shot{position:relative;border-radius:18px;overflow:hidden;line-height:0;
+    filter:grayscale(.72) contrast(1.04) brightness(.9)}
   .shot img{width:100%;height:auto;display:block}
   .shot:after{content:"";position:absolute;inset:0;
-    background:linear-gradient(170deg,rgba(200,64,47,.34),rgba(11,10,12,.55));
+    background:linear-gradient(170deg,rgba(255,77,61,.22),rgba(14,14,19,.55));
     mix-blend-mode:multiply}
   @media(max-width:880px){
     .herogrid{grid-template-columns:1fr;gap:28px}
@@ -61,15 +61,15 @@
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
     border-top:1px solid var(--line);margin-top:58px}
   .stat{padding:22px 20px 22px 0}
-  .stat .n{font-family:var(--display);font-size:clamp(32px,4vw,46px);line-height:1;
-    font-variant-numeric:tabular-nums}
-  .stat .n b{color:var(--ember);font-weight:400}
+  .stat .n{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.8vw,44px);
+    line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .stat .n b{color:var(--ember);font-weight:800}
   .stat .k{margin-top:8px;font-size:12.5px;color:var(--dim);line-height:1.4}
 
   /* sections */
   section{padding:76px 0 0}
   .shead{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
-  .shead h2{font-size:clamp(26px,3.6vw,38px);margin-top:10px}
+  .shead h2{font-size:clamp(24px,3.2vw,34px);margin-top:10px}
   .shead .note{color:var(--dim);font-size:14px;margin-top:8px;max-width:62ch}
 
   /* work */
@@ -80,13 +80,13 @@
   .rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px}
   .piece{display:flex;flex-direction:column;gap:10px}
   .rail .piece{flex:0 0 236px;scroll-snap-align:start}
-  .frame{position:relative;border-radius:3px;overflow:hidden;aspect-ratio:9/16;background:var(--surface)}
+  .frame{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:9/16;background:var(--surface)}
   .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
   .rail.ig .frame{aspect-ratio:auto;height:420px}
   @media(max-width:520px){.rail .piece{flex:0 0 78%}}
 
   .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-  .wideframe{position:relative;border-radius:3px;overflow:hidden;aspect-ratio:16/9;background:var(--surface)}
+  .wideframe{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:var(--surface)}
   .wideframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
 
   .cap{font-size:13px;color:var(--dim);line-height:1.45}
@@ -98,17 +98,17 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
     text-decoration:none;color:var(--paper);background:var(--surface)}
   .poster .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
-    filter:grayscale(.55) contrast(1.05) brightness(.72)}
+    filter:grayscale(.28) contrast(1.02) brightness(.8)}
   .poster .scrim{position:absolute;inset:0;z-index:1;
-    background:linear-gradient(to top,rgba(11,10,12,.78),rgba(11,10,12,.14))}
+    background:linear-gradient(to top,rgba(14,14,19,.78),rgba(14,14,19,.14))}
   .poster .pico,.poster .plab{position:relative;z-index:2}
-  .poster .pico{width:54px;height:54px;border-radius:50%;border:1px solid rgba(237,232,226,.55);
+  .poster .pico{width:56px;height:54px;border-radius:50%;border:1px solid rgba(237,232,226,.55);
     display:flex;align-items:center;justify-content:center;font-size:16px;padding-left:3px;
     transition:border-color .2s ease,transform .2s ease}
   .poster:hover .pico{border-color:var(--ember);transform:scale(1.07)}
   .poster .plab{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-  .openbtn{position:absolute;top:10px;right:10px;z-index:3;background:rgba(11,10,12,.82);
-    color:var(--paper);font-size:11px;padding:5px 9px;border-radius:3px;text-decoration:none;
+  .openbtn{position:absolute;top:10px;right:10px;z-index:3;background:rgba(14,14,19,.82);
+    color:var(--paper);font-size:11px;padding:5px 9px;border-radius:10px;text-decoration:none;
     border:1px solid var(--line)}
   .openbtn:hover{border-color:var(--ember);color:var(--ember)}
 
@@ -116,9 +116,20 @@
   .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;
     background:var(--line);border:1px solid var(--line)}
   .op{background:var(--ink);padding:24px 22px}
-  .op b{display:block;font-family:var(--display);font-size:20px;font-weight:400;margin-bottom:9px}
+  .op b{display:block;font-family:var(--display);font-size:17px;font-weight:800;margin-bottom:9px}
   .op p{color:var(--dim);font-size:14px}
   .op .hit{color:var(--ember)}
+
+  /* toolkit + worked-with */
+  .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+  .kit h3{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.02em;
+    color:var(--dim);text-transform:uppercase;margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chipx{border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+    font-size:13px;font-weight:500;color:var(--paper);background:var(--surface)}
+  .names{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline}
+  .names span{font-family:var(--display);font-weight:800;font-size:clamp(17px,2.2vw,24px);
+    letter-spacing:-.02em;color:#D8D5E0}
 
   /* credits */
   .rows{border-top:1px solid var(--line)}
@@ -132,10 +143,10 @@
   footer{padding:86px 0 76px}
   .cta{border:1px solid var(--line);padding:40px 34px;display:flex;
     justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
-  .cta h3{font-size:clamp(26px,3.8vw,40px);max-width:20ch;line-height:1.04}
+  .cta h3{font-size:clamp(24px,3.4vw,36px);max-width:21ch;line-height:1.05}
   .cta a{background:var(--ember);color:#fff;text-decoration:none;font-weight:600;
-    font-size:15px;padding:14px 24px;border-radius:3px;white-space:nowrap}
-  .fine{margin-top:24px;color:#5B554F;font-size:12.5px}
+    font-size:15px;padding:14px 24px;border-radius:10px;white-space:nowrap}
+  .fine{margin-top:24px;color:#5C5A69;font-size:12.5px}
 
   a:focus-visible,.poster:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
   @media (prefers-reduced-motion: reduce){*{transition:none!important}}
@@ -260,6 +271,52 @@
       <div class="op">
         <b>Production</b>
         <p>One-person mobile setups, batch shoot days, lighting for tabletop and interview, directing non-professional talent. On camera when it helps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <span class="eyebrow">Worked on projects with</span>
+      <h2>Companies</h2>
+      <p class="note">Through The Operating Room, where I was Creative Executive, and through
+        production and client work since.</p>
+    </div>
+    <div class="names">
+      <span>Hasbro</span><span>DreamWorks</span><span>Universal</span><span>Pixar</span>
+      <span>Fox</span><span>The Jim Henson Company</span><span>MGA Entertainment</span>
+      <span>Bardel</span><span>Epic Story Media</span><span>Bento Box</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <span class="eyebrow">Toolkit</span>
+      <h2>What I work in</h2>
+    </div>
+    <div class="kit">
+      <div>
+        <h3>Edit &amp; post</h3>
+        <div class="chips">
+          <span class="chipx">Premiere Pro</span><span class="chipx">Final Cut Pro</span>
+          <span class="chipx">After Effects</span><span class="chipx">Photoshop</span>
+          <span class="chipx">Illustrator</span>
+        </div>
+      </div>
+      <div>
+        <h3>Growth &amp; automation</h3>
+        <div class="chips">
+          <span class="chipx">Meta Pixel</span><span class="chipx">ManyChat</span>
+          <span class="chipx">Email funnels</span>
+        </div>
+      </div>
+      <div>
+        <h3>Build</h3>
+        <div class="chips">
+          <span class="chipx">Claude</span><span class="chipx">ChatGPT</span>
+          <span class="chipx">Cursor</span><span class="chipx">Vibe-coding</span>
+        </div>
+        <p class="note" style="margin-top:12px">This site included.</p>
       </div>
     </div>
   </section>
