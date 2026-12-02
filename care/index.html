@@ -127,6 +127,18 @@
   .hit{color:var(--deep);font-weight:600}
 
   .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:24px}
+  .flagship{background:var(--deep);color:#F2F5F1;border-radius:18px;padding:30px 32px;margin:0 0 54px;
+    display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center}
+  .flagship .lab{font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+  .flagship h3{font-family:var(--display);font-weight:600;font-size:25px;margin:0 0 12px}
+  .flagship p{font-size:15px;line-height:1.55;color:#D5E0D7;margin:0}
+  .flagship a{color:#fff;text-decoration:none;border-bottom:1px solid var(--amber)}
+  .fnums{display:grid;gap:14px}
+  .fnum{border-left:4px solid var(--amber);padding-left:14px}
+  .fnum b{display:block;font-family:var(--display);font-weight:600;font-size:27px;line-height:1}
+  .fnum span{font-size:12.5px;color:#C3D1C5;letter-spacing:.02em}
+  @media (max-width:760px){.flagship{grid-template-columns:1fr;gap:24px;padding:26px 24px}}
   .kit h3{font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.13em;
     color:var(--deep);text-transform:uppercase;margin-bottom:12px}
   .kit>div:nth-child(2) h3{color:#B5801E}
@@ -193,6 +205,19 @@
     </div>
   </header>
 
+  <section>
+    <div class="flagship">
+      <div>
+        <p class="lab">Built it, and still run it</p>
+        <h3><a href="https://warmline.org" target="_blank" rel="noopener">warmline.org</a></h3>
+        <p>A nonprofit that maintains the database of active warmlines across the US. I built the
+          site and serve as VP of its advisory committee.</p>
+      </div>
+      <div class="fnums">
+        <div class="fnum"><b>600K+</b><span>People connected to support lines</span></div>
+        <div class="fnum"><b>20K</b><span>Visitors a month</span></div>
+      </div>
+    </div>
   <section>
     <div class="shead">
       <p class="eyebrow">The through-line</p>
@@ -424,6 +449,7 @@
     </div>
     <div class="rows">
       <div class="row"><b>Orly Has A Question</b><span>Own channel, formerly The Listening Table. Conversations with strangers. 117K on Instagram and 100K on Facebook</span></div>
+      <div class="row"><b>warmline.org</b><span>Built the site; VP, advisory committee. National database of active warmlines; 600,000+ people connected to mental health support lines</span></div>
       <div class="row"><b>Orly Israel &mdash; speaking</b><span>Speaker and advocate for human connection. Schools, businesses and communities, on loneliness and listening</span></div>
       <div class="row"><b>Birthright</b><span>Community manager. Global creator community, zero to 5,000 in a year. Events, content grants, creator spotlights and content strategy</span></div>
       <div class="row"><b>Chef on the House</b><span>Producer. Original series with celebrity chef Vlad Briantsev. In post-production</span></div>
