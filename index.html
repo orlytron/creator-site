@@ -56,6 +56,10 @@
   .who{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:34px}
   .who b{font-family:var(--display);font-weight:800;font-size:19px}
   .who span{color:var(--ink-soft);font-size:14px;font-weight:500}
+  .whomail{margin-left:auto;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;
+    border-bottom:2px solid var(--blue)}
+  .whomail:hover{color:var(--grape);border-color:var(--grape)}
+  @media (max-width:640px){.whomail{margin-left:0}}
   h1{font-size:clamp(38px,7.4vw,86px);line-height:.98;font-weight:800;max-width:15ch}
   h1 .pop{
     display:inline-block;background:var(--sunny);color:var(--ink);
@@ -228,6 +232,7 @@
     <div class="who">
       <b>Orly Israel</b>
       <span>Social content producer · Los Angeles</span>
+      <a class="whomail" href="mailto:orlyniz@gmail.com">orlyniz@gmail.com</a>
     </div>
 
     <div class="herogrid">

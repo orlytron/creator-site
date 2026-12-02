@@ -41,6 +41,10 @@
   header{padding:64px 0 0}
   .who{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:52px}
   .who b{font-family:var(--display);font-weight:800;font-size:19px}
+  .whomail{margin-left:auto;font-size:14px;font-weight:600;color:var(--ember);text-decoration:none;
+    border-bottom:1px solid var(--ember)}
+  .whomail:hover{opacity:.75}
+  @media (max-width:640px){.whomail{margin-left:0}}
   .herogrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:44px;align-items:center}
   h1{font-size:clamp(38px,7vw,82px);line-height:1.0;max-width:13ch}
   h1 em{font-style:normal;color:var(--ember)}
@@ -162,6 +166,7 @@
     <div class="who">
       <b>Orly Israel</b>
       <span class="eyebrow">Producer &middot; Los Angeles</span>
+      <a class="whomail" href="mailto:Orly@thelisteningtable.com">Orly@thelisteningtable.com</a>
     </div>
 
     <div class="herogrid">
